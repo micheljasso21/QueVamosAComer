@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¿Qué vamos a comer?</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    onerror="this.onerror=null;this.href='vendor/bootstrap.min.css';"
+  >
+  <link rel="stylesheet" href="styles.css"> <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#255c46">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+  <main class="container py-4 app-shell">
+    <header class="hero-header d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+      <div>
+        <div class="hero-kicker">La pregunta de siempre:</div>
+        <h1 class="hero-title">¿Qué vamos a comer?</h1>
+      </div>
+      <span id="current-datetime" class="datetime-badge"></span>
+    </header>
+<a href="menu.html" class="btn btn-secondary">Menú Completo</a>
+    <section class="mb-4" aria-label="Filtros orientativos">
+      <p class="text-muted small mb-3">
+       
+      </p>
+
+      <div class="panel-card mb-3">
+        <span class="filter-label mb-2">Costo</span>
+        <div id="price-filters" class="d-flex flex-wrap gap-2" role="group" aria-label="Precio de referencia">
+          <button type="button" class="btn chip-btn" data-price="Economico">Económico</button>
+          <button type="button" class="btn chip-btn" data-price="Medio">Medio</button>
+          <button type="button" class="btn chip-btn" data-price="Alto">Alto</button>
+        </div>
+      </div>
+
+      <div class="panel-card mb-3">
+        <span class="filter-label mb-2">Rendimiento</span>
+        <div id="yield-filters" class="d-flex flex-wrap gap-2" role="group" aria-label="Rendimiento">
+          <button type="button" class="btn chip-btn" data-yield="Al ras">Solo para la comida</button>
+          <button type="button" class="btn chip-btn" data-yield="Que sobre">Sobra para despues</button>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <span class="filter-label mb-2">Preparación</span>
+        <div id="prep-filters" class="d-flex flex-wrap gap-2" role="group" aria-label="Preparación">
+          <button type="button" class="btn chip-btn" data-prep="Rapido">Rápido</button>
+          <button type="button" class="btn chip-btn" data-prep="Medio">Normal</button>
+          <button type="button" class="btn chip-btn" data-prep="Complejo">Complejo</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-4" aria-label="Ideas sueltas">
+      <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+        <h2 class="h5 fw-bold m-0">Ideas para considerar</h2>
+        <button type="button" id="refresh-ideas-btn" class="btn btn-primary">Otras ideas</button>
+      </div>
+      <div id="ideas-container" class="d-flex flex-column gap-2"></div>
+    </section>
+
+    <footer class="pt-3 mt-4 border-top d-flex flex-wrap gap-2">
+      
+      <p class="text-muted small mb-3" align="center">
+        Hecho de ❤️ para mi familia -ᛄ𐓏𐓏
+      </p>
+    </footer>
+  </main>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    onerror="this.onerror=null;this.src='vendor/bootstrap.bundle.min.js';"
+  ></script>
+  <script src="db.js"></script>
+  <script src="app.js"></script> <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch((err) => {
+        console.warn("SW no registrado:", err);
+      });
+    });
+  }
+</script>
+</body>
+</html>
